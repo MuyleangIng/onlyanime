@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>OnlyAnime</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- NAV -->
+  <nav class="navbar">
+    <div class="nav-inner">
+      <a class="logo" href="#">&#9654; OnlyAnime</a>
+      <div class="nav-tabs">
+        <button class="tab active" data-tab="popular">Popular</button>
+        <button class="tab" data-tab="newest">Newest</button>
+        <button class="tab" data-tab="airing">Airing</button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- HERO -->
+  <div class="hero" id="hero">
+    <div class="hero-shell hero-shell-full">
+      <div class="hero-feature">
+        <div class="hero-slider" id="heroSlider">
+          <img class="hero-slider-poster" id="spotlightPoster" alt="Popular anime poster" />
+          <div class="hero-slider-overlay">
+            <span class="hero-badge hero-badge-inline">OnlyAnime Spotlight</span>
+            <div class="spotlight-topline">
+              <span class="spotlight-pill" id="spotlightType">Popular Pick</span>
+              <span class="spotlight-pill spotlight-score" id="spotlightScore">Loading</span>
+            </div>
+            <h2 class="spotlight-title" id="spotlightTitle">Loading featured anime...</h2>
+            <p class="spotlight-synopsis" id="spotlightSynopsis">Loading description...</p>
+            <div class="spotlight-meta" id="spotlightMeta"></div>
+            <div class="hero-slider-actions">
+              <button class="hero-primary-btn" id="heroOpenBtn" type="button">Open Details</button>
+              <div class="hero-slider-nav">
+                <button class="hero-nav-btn" id="heroPrevBtn" type="button" aria-label="Previous slide">&#8592;</button>
+                <button class="hero-nav-btn" id="heroNextBtn" type="button" aria-label="Next slide">&#8594;</button>
+              </div>
+            </div>
+            <div class="hero-dots" id="heroDots"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SEARCH PANEL -->
+  <div class="search-panel" id="searchPanel">
+    <div class="search-wrap">
+      <input id="searchInput" type="text" placeholder="Search anime title..." autocomplete="off" />
+      <button id="searchBtn">Search</button>
+    </div>
+    <div class="filters">
+      <select id="genreFilter"><option value="">All Genres</option></select>
+      <select id="typeFilter">
+        <option value="">All Types</option>
+        <option value="tv">TV</option>
+        <option value="movie">Movie</option>
+        <option value="ova">OVA</option>
+        <option value="ona">ONA</option>
+        <option value="special">Special</option>
+      </select>
+      <select id="statusFilter">
+        <option value="">All Status</option>
+        <option value="airing">Airing</option>
+        <option value="complete">Completed</option>
+        <option value="upcoming">Upcoming</option>
+      </select>
+      <select id="sortBy">
+        <option value="popularity">Popularity</option>
+        <option value="score">Score</option>
+        <option value="rank">Rank</option>
+        <option value="title">Title</option>
+        <option value="start_date">Release Date</option>
+      </select>
+      <select id="sortDir">
+        <option value="asc">Asc</option>
+        <option value="desc">Desc</option>
+      </select>
+    </div>
+  </div>
+
+  <!-- SORT BAR -->
+  <div class="sort-bar" id="sortBar">
+    <div class="browse-summary">
+      <span class="browse-kicker">Browse</span>
+      <h2 id="sectionTitle">Most Popular Anime</h2>
+    </div>
+    <span class="result-count" id="resultCount"></span>
+  </div>
+
+  <!-- GRID -->
+  <main class="grid-wrap">
+    <div class="anime-grid" id="animeGrid"></div>
+    <div class="loading" id="loading">
+      <div class="spinner"></div>
+      <p>Loading anime...</p>
+    </div>
+    <div class="empty" id="empty" style="display:none">
+      <p>&#128269; No results found. Try a different search.</p>
+    </div>
+  </main>
+
+  <!-- PAGINATION -->
+  <div class="pagination" id="pagination"></div>
+
+  <!-- DETAIL MODAL -->
+  <div class="modal-backdrop" id="modalBackdrop">
+    <div class="modal" id="modal">
+      <button class="modal-close" id="modalClose">&times;</button>
+      <div class="modal-content" id="modalContent"></div>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/hls.js@1/dist/hls.min.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
